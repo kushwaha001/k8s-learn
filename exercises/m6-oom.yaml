@@ -1,0 +1,19 @@
+# Module 6 — a container whose memory limit is far below what it allocates.
+# The kernel OOM-kills it; describe shows Last State: Terminated, Reason: OOMKilled.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: oom-demo
+  labels: { app: oom-demo }
+spec:
+  restartPolicy: Never
+  containers:
+    - name: hog
+      image: polinux/stress
+      command: ["stress"]
+      args: ["--vm", "1", "--vm-bytes", "100M", "--vm-hang", "1"]
+      resources:
+        requests:
+          memory: "32Mi"
+        limits:
+          memory: "32Mi"     # < 100M requested by stress -> OOMKilled

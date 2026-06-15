@@ -1,0 +1,8 @@
+# dev overlay — 1 replica, name prefix, env label
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namePrefix: dev-
+commonLabels:
+  env: dev
+resources:
+  - ../../base

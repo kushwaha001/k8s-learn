@@ -82,6 +82,22 @@ kubectl port-forward svc/web 8080:80
 # open http://localhost:8080
 ```
 
+## Exercise Book 📘
+
+A full hands-on curriculum lives in this repo — 15 modules from cluster anatomy to a
+multi-tier capstone, each with concepts, exact commands, verification steps, and an
+open-ended **Pro Challenge**:
+
+- [`exercises/EXERCISES.md`](exercises/EXERCISES.md) — the versioned, readable version
+- `Kubernetes-Hands-On-Exercises.docx` — polished, shareable version
+- [`exercises/`](exercises/) — ready-to-apply solution manifests for each module
+- `generate_exercises.py` — regenerates both docs from one source (`python generate_exercises.py`)
+
+Covers: Pods & sidecars, Deployments/rollouts, Services & DNS, ConfigMaps/Secrets,
+PV/PVC & StatefulSets, probes/QoS/OOM, scheduling (affinity/taints/spread), Ingress,
+Jobs/CronJobs/DaemonSets, HPA, RBAC/SecurityContext/NetworkPolicy, debugging,
+Kustomize & Helm, and CI/CD + GitOps with Argo CD.
+
 ## 6. Going further (advanced)
 
 - **Multi-node cluster** — see [`kind-config.yaml`](kind-config.yaml):

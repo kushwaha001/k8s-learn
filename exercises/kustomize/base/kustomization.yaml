@@ -1,0 +1,8 @@
+# Module 13 — Kustomize base. Overlays patch this for each environment.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - deployment.yaml
+  - service.yaml
+commonLabels:
+  app: web

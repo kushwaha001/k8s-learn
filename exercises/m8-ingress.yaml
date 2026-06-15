@@ -1,0 +1,29 @@
+# Module 8 — path-based routing under host demo.local.
+# Requires: the nginx ingress controller installed, and a web-v2 Deployment+Service.
+# / -> web (from manifests/), /v2 -> web-v2
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: demo
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: demo.local
+      http:
+        paths:
+          - path: /v2
+            pathType: Prefix
+            backend:
+              service:
+                name: web-v2
+                port:
+                  number: 80
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: web
+                port:
+                  number: 80

@@ -1,0 +1,28 @@
+# Module 11 — a hardened Pod: non-root, read-only root fs, no privilege escalation,
+# all Linux capabilities dropped. `kubectl exec hardened -- touch /foo` must FAIL.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: hardened
+  labels: { app: hardened }
+spec:
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 1000
+    fsGroup: 2000
+    seccompProfile:
+      type: RuntimeDefault
+  containers:
+    - name: app
+      image: busybox:1.36
+      command: ["sh", "-c", "id; sleep 3600"]
+      securityContext:
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        capabilities:
+          drop: ["ALL"]
+      volumeMounts:
+        - { name: tmp, mountPath: /tmp }   # writable scratch since root fs is read-only
+  volumes:
+    - name: tmp
+      emptyDir: {}
