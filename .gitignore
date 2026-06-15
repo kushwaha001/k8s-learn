@@ -1,0 +1,11 @@
+# Local kube state / secrets — never commit
+kubeconfig
+*.kubeconfig
+.env
+
+# Editor / OS noise
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+.DS_Store

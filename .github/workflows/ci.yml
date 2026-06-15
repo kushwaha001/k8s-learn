@@ -1,0 +1,45 @@
+name: k8s-ci
+
+# Spin up a real Kubernetes cluster inside GitHub Actions, apply the manifests,
+# and fail the build if the rollout doesn't become healthy. This is the same
+# pattern you'd use to gate a GitOps pipeline.
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Create kind cluster
+        uses: helm/kind-action@v1
+        with:
+          cluster_name: ci
+          # node_image pins the Kubernetes version used in CI
+          node_image: kindest/node:v1.31.0
+
+      - name: Show cluster info
+        run: |
+          kubectl get nodes -o wide
+          kubectl get pods -A
+
+      - name: Apply manifests
+        run: kubectl apply -f manifests/
+
+      - name: Wait for rollout to succeed
+        run: kubectl rollout status deployment/web --timeout=120s
+
+      - name: Verify pods are Ready
+        run: |
+          kubectl get pods -l app=web -o wide
+          kubectl get svc web
+
+      - name: Smoke test the Service
+        run: |
+          kubectl run curl --image=curlimages/curl:8.10.1 --restart=Never -i --rm -- \
+            curl -sS --max-time 10 http://web.default.svc.cluster.local

@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: web
+  labels:
+    app: web
+spec:
+  # ClusterIP = a stable virtual IP inside the cluster that load-balances
+  # across every Pod matching the selector below. Reach it from your laptop
+  # with: kubectl port-forward svc/web 8080:80
+  type: ClusterIP
+  selector:
+    app: web            # routes to all pods carrying label app=web
+  ports:
+    - name: http
+      port: 80          # the Service's port
+      targetPort: 80    # the container's port

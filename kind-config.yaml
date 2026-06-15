@@ -1,0 +1,15 @@
+# A multi-node cluster: 1 control-plane + 2 workers.
+# Create it with:
+#   kind create cluster --name multi --config kind-config.yaml
+# Then `kubectl get nodes` shows 3 nodes, and the scheduler spreads pods across workers.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+nodes:
+  - role: control-plane
+    # Expose container ports to the host so you can hit Services without port-forward.
+    extraPortMappings:
+      - containerPort: 30080   # a NodePort we can target
+        hostPort: 8080
+        protocol: TCP
+  - role: worker
+  - role: worker
